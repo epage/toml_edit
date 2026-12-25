@@ -65,14 +65,14 @@ impl TomlIntegerFormat {
     ///
     /// Returns `None` if the value cannot be formatted
     /// (e.g. value is negative and the radix is not decimal).
-    pub fn format<N: PartialOrd<i32>>(self, value: N) -> Option<TomlInteger<N>>
+    pub fn format<N: PartialOrd + Default>(self, value: N) -> Option<TomlInteger<N>>
     where
         TomlInteger<N>: crate::WriteTomlValue,
     {
         match self.radix {
             Radix::Decimal => (),
             Radix::Hexadecimal { .. } | Radix::Octal | Radix::Binary => {
-                if value < 0 {
+                if value < N::default() {
                     return None;
                 }
             }

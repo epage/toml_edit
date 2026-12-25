@@ -9,7 +9,7 @@ use toml_writer::TomlIntegerFormat;
 use toml_writer::WriteTomlValue;
 
 #[track_caller]
-fn t<N: Copy + core::fmt::Debug + PartialOrd<i32>>(value: N, expected: impl IntoData)
+fn t<N: Copy + core::fmt::Debug + PartialOrd + Default>(value: N, expected: impl IntoData)
 where
     TomlInteger<N>: WriteTomlValue,
 {
